@@ -1,8 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.CarProject" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Automotive Theme Colors -->
+        <item name="colorPrimary">@color/car_cyan_primary</item>
+        <item name="colorOnPrimary">@color/car_bg_dark</item>
+        <item name="colorPrimaryContainer">@color/car_card_bg</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorSurface">@color/car_card_bg</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">@color/car_text_subtitle</item>
+        <item name="android:statusBarColor">@color/car_bg_dark</item>
+        <item name="android:navigationBarColor">@color/car_bg_dark</item>
     </style>
 
     <style name="Theme.CarProject" parent="Base.Theme.CarProject" />

@@ -2,4 +2,23 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Automotive Dark Futuristic Palette -->
+    <color name="car_bg_dark">#080B10</color>
+    <color name="car_card_bg">#151B26</color>
+    <color name="car_card_stroke">#2A364F</color>
+
+    <!-- Accents -->
+    <color name="car_cyan_primary">#00E5FF</color>
+    <color name="car_cyan_dark">#00B0FF</color>
+    <color name="car_blue_accent">#1E62FF</color>
+    <color name="car_blue_glow">#3300E5FF</color>
+
+    <!-- Input & Text -->
+    <color name="car_input_bg">#1A2232</color>
+    <color name="car_text_title">#FFFFFF</color>
+    <color name="car_text_subtitle">#94A3B8</color>
+    <color name="car_text_hint">#64748B</color>
+    <color name="car_input_stroke">#334155</color>
+    <color name="car_input_stroke_focused">#00E5FF</color>
 </resources>

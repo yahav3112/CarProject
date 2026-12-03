@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">פרויקט רכב</string>
+    <string name="app_tagline">DRIVE CONTROL • מערכת חכמה לנהג</string>
 
     <!-- Login Activity Strings -->
     <string name="login_title">התחברות למערכת</string>

@@ -6,23 +6,42 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="?attr/colorSurface"
+    android:background="@drawable/bg_car_page_bg"
     tools:context=".RegisterActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:paddingBottom="32dp">
 
-        <com.google.android.material.card.MaterialCardView
+        <!-- Top Header Image: Full BMW M4 Car Artwork (100% Visible) -->
+        <ImageView
+            android:id="@+id/ivHeaderCar"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitXY"
+            android:src="@drawable/car_header_full"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Register Card Section (Positioned Below Image with Radiant Background Surrounding It) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardRegister"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/car_card_bg"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="12dp"
+            app:strokeColor="@color/car_card_stroke"
+            app:strokeWidth="1.5dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivHeaderCar">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -33,27 +52,43 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
                     android:text="@string/register_title"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:textColor="?attr/colorPrimary"
-                    android:layout_marginBottom="8dp" />
+                    android:textColor="@color/white"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <!-- Accent Line under Title -->
+                <View
+                    android:layout_width="48dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@color/car_cyan_primary" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="24dp"
                     android:text="@string/register_subtitle"
-                    android:textSize="14sp"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:layout_marginBottom="24dp" />
+                    android:textColor="@color/car_text_subtitle"
+                    android:textSize="13sp" />
 
+                <!-- Full Name Input -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    android:textColorHint="@color/car_text_hint"
+                    app:boxBackgroundColor="@color/car_input_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/car_cyan_primary"
+                    app:hintTextColor="@color/car_cyan_primary"
+                    app:startIconDrawable="@drawable/ic_person"
+                    app:startIconTint="@color/car_cyan_primary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etFullName"
@@ -61,14 +96,27 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_fullname"
                         android:inputType="textPersonName"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Username Input -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    android:textColorHint="@color/car_text_hint"
+                    app:boxBackgroundColor="@color/car_input_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/car_cyan_primary"
+                    app:hintTextColor="@color/car_cyan_primary"
+                    app:startIconDrawable="@drawable/ic_email_user"
+                    app:startIconTint="@color/car_cyan_primary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etRegisterUsername"
@@ -76,14 +124,27 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_register_username"
                         android:inputType="text"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Email Input -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    android:textColorHint="@color/car_text_hint"
+                    app:boxBackgroundColor="@color/car_input_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/car_cyan_primary"
+                    app:hintTextColor="@color/car_cyan_primary"
+                    app:startIconDrawable="@drawable/ic_email_user"
+                    app:startIconTint="@color/car_cyan_primary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etRegisterEmail"
@@ -91,15 +152,29 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_register_email"
                         android:inputType="textEmailAddress"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Password Input -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
+                    android:textColorHint="@color/car_text_hint"
+                    app:boxBackgroundColor="@color/car_input_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/car_cyan_primary"
                     app:endIconMode="password_toggle"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    app:endIconTint="@color/car_text_subtitle"
+                    app:hintTextColor="@color/car_cyan_primary"
+                    app:startIconDrawable="@drawable/ic_lock_key"
+                    app:startIconTint="@color/car_cyan_primary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etRegisterPassword"
@@ -107,14 +182,27 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_register_password"
                         android:inputType="textPassword"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Phone Input -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    android:textColorHint="@color/car_text_hint"
+                    app:boxBackgroundColor="@color/car_input_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/car_cyan_primary"
+                    app:hintTextColor="@color/car_cyan_primary"
+                    app:startIconDrawable="@drawable/ic_phone"
+                    app:startIconTint="@color/car_cyan_primary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etPhone"
@@ -122,79 +210,98 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_phone"
                         android:inputType="phone"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Gender Radio Section -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
                     android:text="@string/label_gender"
-                    android:textColor="?attr/colorOnSurface"
+                    android:textColor="@color/car_text_subtitle"
                     android:textSize="14sp"
-                    android:layout_marginBottom="8dp" />
+                    android:textStyle="bold" />
 
                 <RadioGroup
                     android:id="@+id/rgGender"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="24dp">
+                    android:layout_marginBottom="24dp"
+                    android:orientation="horizontal">
 
                     <RadioButton
                         android:id="@+id/rbMale"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:buttonTint="@color/car_cyan_primary"
                         android:text="@string/gender_male"
-                        android:layout_marginEnd="16dp" />
+                        android:textColor="@color/white" />
 
                     <RadioButton
                         android:id="@+id/rbFemale"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:buttonTint="@color/car_cyan_primary"
                         android:text="@string/gender_female"
-                        android:layout_marginEnd="16dp" />
+                        android:textColor="@color/white" />
 
                     <RadioButton
                         android:id="@+id/rbOther"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/gender_other" />
+                        android:buttonTint="@color/car_cyan_primary"
+                        android:text="@string/gender_other"
+                        android:textColor="@color/white" />
                 </RadioGroup>
 
+                <!-- Register Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRegister"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
-                    android:text="@string/btn_register"
-                    android:textSize="16sp"
                     android:layout_marginBottom="16dp"
-                    app:cornerRadius="8dp" />
+                    android:text="@string/btn_register"
+                    android:textColor="@color/car_bg_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/car_cyan_primary"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_arrow_next"
+                    app:iconGravity="textEnd"
+                    app:iconPadding="8dp"
+                    app:iconTint="@color/car_bg_dark" />
 
+                <!-- Login Link -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:orientation="horizontal"
-                    android:gravity="center">
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/has_account_prompt"
-                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textColor="@color/car_text_subtitle"
                         android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/tvGotoLogin"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/btn_goto_login"
-                        android:textColor="?attr/colorPrimary"
-                        android:textStyle="bold"
-                        android:textSize="14sp"
-                        android:padding="8dp"
                         android:clickable="true"
-                        android:focusable="true" />
+                        android:focusable="true"
+                        android:padding="6dp"
+                        android:text="@string/btn_goto_login"
+                        android:textColor="@color/car_cyan_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
             </LinearLayout>
